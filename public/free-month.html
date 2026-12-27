@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Try BIYU Booking free for 30 days | BIYU AI</title>
-<meta name="description" content="Your own booking page for nail techs, barbers and salons. Free setup, 30 days free, then P550 a month.">
+<meta name="description" content="Your own booking page for nail techs, barbers and salons. Free setup, 30 days free, then about US$40 a month.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08120F">
 <link rel="icon" href="/logo.png">
@@ -18,7 +18,9 @@
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opts label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid var(--field-edge);border-radius:12px;color:var(--heading);cursor:pointer}
 .opts label:has(:checked){border-color:var(--gold);background:var(--surface)}
-.funnel input[type=text]{width:100%;min-height:48px;margin-top:10px;padding:0 14px;border:1px solid var(--field-edge);border-radius:12px;background:var(--surface);color:var(--heading);font:inherit}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:var(--heading)}
+.fine{font-size:14px;margin-top:8px}
+.funnel input[type=text],.funnel input[type=email],.funnel input[type=tel]{width:100%;min-height:48px;margin-top:10px;padding:0 14px;border:1px solid var(--field-edge);border-radius:12px;background:var(--surface);color:var(--heading);font:inherit}
 .funnel .btn{margin-top:32px}
 #result{margin-top:32px;scroll-margin-top:96px}
 </style>
@@ -35,7 +37,7 @@
   <div class="wrap pagehead">
     <div class="funnel">
       <h1>Stop losing bookings in your chats</h1>
-      <p>BIYU Booking gives your salon its own booking page with deposits by Orange Money, MyZaka or bank. Free setup and 30 days free, then P550 a month, 3-month minimum.</p>
+      <p>BIYU Booking gives your salon its own booking page with deposits by mobile money or bank. Free setup and 30 days free, then about US$40 a month, 3-month minimum.</p>
 
       <form id="form">
         <fieldset><legend>What do you do?</legend><div class="opts">
@@ -47,7 +49,7 @@
           <label><input type="radio" name="trade" value="Something else"> Something else</label>
         </div></fieldset>
 
-        <fieldset><legend>If it works for you, are you willing to pay P550 a month after the free month?</legend><div class="opts">
+        <fieldset><legend>If it works for you, are you willing to pay about US$40 a month after the free month?</legend><div class="opts">
           <label><input type="radio" name="invest" value="yes" required> Yes</label>
           <label><input type="radio" name="invest" value="no"> No</label>
         </div></fieldset>
@@ -61,7 +63,12 @@
         <fieldset><legend>Your details</legend>
           <input type="text" name="who" placeholder="Your name" aria-label="Your name" required maxlength="60" autocomplete="name">
           <input type="text" name="salon" placeholder="Business name" aria-label="Business name" required maxlength="80" autocomplete="organization">
-          <input type="text" name="town" placeholder="Town" aria-label="Town" required maxlength="60" autocomplete="address-level2">
+          <input type="text" name="town" placeholder="Town and country" aria-label="Town and country" required maxlength="60" autocomplete="address-level2">
+          <input type="email" name="email" placeholder="Email" aria-label="Email" required maxlength="120" autocomplete="email">
+          <input type="tel" name="phone" placeholder="WhatsApp number with country code" aria-label="WhatsApp number with country code" required maxlength="30" autocomplete="tel">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <label class="consent"><input type="checkbox" name="updates" value="yes"> Send me a few follow-up emails about BIYU Booking. I can stop them at any time.</label>
+          <p class="fine">We save your answers so we can reply. <a href="/privacy">Privacy</a></p>
         </fieldset>
 
         <button class="btn" type="submit">See if it fits</button>
@@ -87,6 +94,9 @@
     e.preventDefault();
     var d = new FormData(form), ready = d.get("invest") === "yes" && d.get("start") !== "later";
     out.textContent = "";
+    var body = new URLSearchParams(d);
+    body.set("source", location.search.slice(1, 80));
+    fetch("https://n8n-dfxs.srv1906672.hstgr.cloud/webhook/biyu-booking-lead", { method: "POST", mode: "no-cors", keepalive: true, body: body }).catch(function () {});
     function add(tag, text, attrs) {
       var el = document.createElement(tag); el.textContent = text;
       for (var k in attrs) el.setAttribute(k, attrs[k]);
@@ -94,11 +104,11 @@
     }
     if (ready) {
       var msg = "Hi BIYU, I want the free month of BIYU Booking.\nName: " + d.get("who") + "\nBusiness: " + d.get("salon") +
-        " (" + d.get("trade") + ", " + d.get("town") + ")\nWilling to pay P550 after: yes\nStart: " + d.get("start");
+        " (" + d.get("trade") + ", " + d.get("town") + ")\nWilling to pay about US$40 a month after: yes\nStart: " + d.get("start");
       add("h2", "You're a fit. Send us your answers.", { class: "h2" });
       add("p", "Tap below and press send in WhatsApp. We set your page up with you.");
       add("a", "Send on WhatsApp", { class: "btn", id: "wa", href: "https://wa.me/26772382004?text=" + encodeURIComponent(msg) });
-      if (window.fbq) window.fbq("track", "Lead", { value: 550, currency: "BWP", content_name: "BIYU Booking" });
+      if (window.fbq) window.fbq("track", "Lead", { value: 40, currency: "USD", content_name: "BIYU Booking" });
     } else {
       add("h2", "No rush. Have a look first.", { class: "h2" });
       add("p", "Try the sample salon, and come back when you're ready to start.");
