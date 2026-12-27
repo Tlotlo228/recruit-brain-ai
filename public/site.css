@@ -3,6 +3,10 @@
    waive: 58/19 · the owner's words are kept in full; only labels and arrows changed
    waive: 38iii · "Then fix it." stays gold on its own line, the one brand accent in a head
    dropped demo-burgers-s1.jpg, demo-burgers-s2.jpg, sarah-2.jpg, sarah-3.jpg, sarah-4.jpg · decorative thumbnails of the removed Work switcher, with its pills, counters and scroll hint */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/space-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/space-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --bg:#08120F;--surface:#0D1C17;--border:#1D302A;--rule:#24382F;
   --gold:#BF8A40;--gold-soft:#C8A771;--heading:#EDE7DE;--body:#A9BAB3;--muted:#7E9A91;--field-edge:#5A736A;
@@ -41,6 +45,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{color:var(--body);text-decoration:none}
 footer a:hover{color:var(--heading);text-decoration:underline}
+footer nav a{display:inline-block;padding:6px 0;min-width:24px}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--bg);font:600 16px/1.2 var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,border-color .2s}
@@ -261,3 +266,13 @@ form.sheet{background:var(--bg);border-radius:16px;padding:clamp(20px,3.4vw,40px
   .tick circle,.tick path{animation:none;stroke-dashoffset:0}
   .btn,.tile,.chip,.shot img,.segs i::after,.float label{transition:none}
 }
+
+/* Service pages and the home services list */
+.services{margin-top:48px;border-top:2px solid var(--gold)}
+.services a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 48px;padding:32px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--body)}
+.services h3{font-size:clamp(22px,2.6vw,30px)}
+.services a:hover h3{color:var(--gold-soft)}
+@media (max-width:960px){.services a{grid-template-columns:minmax(0,1fr)}}
+
+.people.costs li{display:block}
+.people.costs li span{display:block;text-align:left}
