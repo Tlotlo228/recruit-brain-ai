@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Try BIYU Booking free for 30 days | BIYU AI</title>
-<meta name="description" content="Your own booking page for nail techs, barbers and salons. Free setup, 30 days free, then about US$40 a month.">
+<meta name="description" content="Your own booking page for nail techs, barbers and salons. Free setup, 30 days free, then P299 (about US$22) a month if you work alone.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08120F">
 <link rel="icon" href="/logo.png">
@@ -37,7 +37,7 @@
   <div class="wrap pagehead">
     <div class="funnel">
       <h1>Stop losing bookings in your chats</h1>
-      <p>BIYU Booking gives your salon its own booking page with deposits by mobile money or bank. Free setup and 30 days free, then about US$40 a month, 3-month minimum.</p>
+      <p>BIYU Booking gives your salon its own booking page with deposits by mobile money or bank. Free setup and 30 days free, then P299 (about US$22) a month if you work alone, with no minimum term. Salons with 2 or more staff: P550 a month, 3-month minimum, none if fewer than 5 client bookings come through your page in those 30 days.</p>
 
       <form id="form">
         <fieldset><legend>What do you do?</legend><div class="opts">
@@ -49,7 +49,7 @@
           <label><input type="radio" name="trade" value="Something else"> Something else</label>
         </div></fieldset>
 
-        <fieldset><legend>If it works for you, are you willing to pay about US$40 a month after the free month?</legend><div class="opts">
+        <fieldset><legend>If it works for you, are you willing to pay P299 (about US$22) a month if you work alone, or P550 (about US$40) for a salon with 2 or more staff, after the free month?</legend><div class="opts">
           <label><input type="radio" name="invest" value="yes" required> Yes</label>
           <label><input type="radio" name="invest" value="no"> No</label>
         </div></fieldset>
@@ -104,7 +104,7 @@
     }
     if (ready) {
       var msg = "Hi BIYU, I want the free month of BIYU Booking.\nName: " + d.get("who") + "\nBusiness: " + d.get("salon") +
-        " (" + d.get("trade") + ", " + d.get("town") + ")\nWilling to pay about US$40 a month after: yes\nStart: " + d.get("start");
+        " (" + d.get("trade") + ", " + d.get("town") + ")\nWilling to pay after the free month (P299 solo, P550 salon): yes\nStart: " + d.get("start");
       add("h2", "You're a fit. Send us your answers.", { class: "h2" });
       add("p", "Tap below and press send in WhatsApp. We set your page up with you.");
       add("a", "Send on WhatsApp", { class: "btn", id: "wa", href: "https://wa.me/26772382004?text=" + encodeURIComponent(msg) });
